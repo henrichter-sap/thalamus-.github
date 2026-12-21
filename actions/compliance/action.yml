@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Contributors to the Thalamus project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Compliance
+description: Run Thalamus repository compliance checks
+
+runs:
+  using: composite
+  steps:
+    - name: Run zizmor
+      uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+      with:
+        advanced-security: false
+        annotations: true
+        online-audits: false
+    - name: Run REUSE compliance check
+      uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0

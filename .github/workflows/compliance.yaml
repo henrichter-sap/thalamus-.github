@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: Contributors to the Thalamus project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Compliance
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  compliance:
+    name: Compliance
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run compliance checks
+        uses: $/actions/compliance
